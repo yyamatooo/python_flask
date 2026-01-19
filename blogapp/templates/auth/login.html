@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block title %}ログイン{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto;">
+    <h1 style="text-align: center; margin-bottom: 2rem;">ログイン</h1>
+    <form method="post">
+        <p>
+            <label for="username">ユーザー名</label>
+            <input type="text" id="username" name="username" placeholder="ユーザー名を入力" required autofocus>
+        </p>
+        <p>
+            <label for="password">パスワード</label>
+            <input type="password" id="password" name="password" placeholder="パスワードを入力" required>
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <button type="submit" class="btn" style="width: 100%;">🔐 ログイン</button>
+            <a href="{{ url_for('auth.register') }}" style="text-align: center; color: var(--text-secondary); text-decoration: none;">アカウントをお持ちでない方はこちら</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

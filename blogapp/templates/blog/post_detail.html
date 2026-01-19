@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <h1>{{ post.title }}</h1>
+    <div style="margin-top: 1.5rem;">
+        <p>{{ post.content }}</p>
+    </div>
+    
+    {% if session.get('user_id') %}
+    <div class="post-actions">
+        <a href="{{ url_for('blog.edit_post', post_id=post.id) }}" class="btn btn-secondary">✏️ 編集</a>
+        <form action="{{ url_for('blog.delete_post', post_id=post.id) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('本当に削除しますか？');">🗑️ 削除</button>
+        </form>
+    </div>
+    {% endif %}
+</article>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{{ url_for('blog.posts') }}" class="btn btn-secondary">← 一覧に戻る</a>
+</div>
+{% endblock %}

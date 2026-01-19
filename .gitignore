@@ -1,0 +1,68 @@
+# Python仮想環境
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# 環境変数ファイル（機密情報を含む可能性があるため）
+.env
+.env.local
+.env.*.local
+.flaskenv
+
+# データベース（本番には不要、または空で管理するため）
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# ログファイル
+*.log
+logs/
+
+# IDE設定ファイル
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OSが生成する不要ファイル
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# テスト関連
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ビルド・配布ファイル
+dist/
+build/
+*.egg-info/
+*.egg
+MANIFEST
+
+# 一時ファイル
+*.tmp
+*.bak
+*.cache
+.cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json

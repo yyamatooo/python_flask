@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+{% block title %}記事一覧{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>記事一覧</h1>
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('blog.new_post') }}" class="btn">➕ 新規投稿</a>
+    {% endif %}
+</div>
+
+{% if posts %}
+<div class="post-list">
+    {% for post in posts %}
+    <article class="post-item">
+        <h2><a href="{{ url_for('blog.post_detail', post_id=post.id) }}">{{ post.title }}</a></h2>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; padding: 3rem; background: var(--bg-primary); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+    <p style="color: var(--text-secondary); font-size: 1.125rem;">投稿はまだありません。</p>
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('blog.new_post') }}" class="btn" style="margin-top: 1rem;">最初の記事を投稿する</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
